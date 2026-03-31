@@ -2668,3 +2668,9 @@ def open_browser():
 if __name__ == '__main__':
     Timer(1, open_browser).start()
     app.run(debug=True, use_reloader=False)
+    import os
+
+if __name__ == "__main__":
+    # Render deployment compatible run
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port, debug=True)
